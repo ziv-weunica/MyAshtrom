@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MyAshtrom — מצגת לנייד</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE: warm, confident pitch to a landlord brand — short lines, one idea per screen.
+   IDEA: a story deck you swipe with a thumb, like the resident app it proposes.
+   PICTURE: the real mockups, full width, tap to zoom; skyline + roof triangle from the logo.
+   COLOUR and TYPE: Ashtrom navy #1a456d, primary #2768a3, logo blue, roof taupe on warm sand; Assistant.
+   LAYOUT: one full-screen slide per swipe (RTL: next is to the left), progress on top, thumb buttons below. */
+:root{color-scheme:light;--navy:#1a456d;--deep:#0d2336;--pri:#2768a3;--logo:#1988e2;--sky:#01befe;--taupe:#c5bab1;--tink:#76675b;--tsoft:#f2ece6;--sand:#f7f4f1;--paper:#fdfcfa;--ink:#231f20;--mut:#5b6470;--line:#e3ddd6;--onn:#fdfcfa;--onm:#b9cbdd}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--deep);overflow:hidden}
+body{font:17px/1.5 'Assistant',Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+.deck{display:flex;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;background:var(--sand);padding:calc(env(safe-area-inset-top) + 56px) 22px calc(env(safe-area-inset-bottom) + 96px);display:flex;flex-direction:column;gap:16px;position:relative}
+.s.dark{background:var(--navy);color:var(--onn)}.s.deep{background:var(--deep);color:var(--onn)}.s.acc{background:var(--pri);color:var(--onn)}.s.paper{background:var(--paper)}
+.inner{max-width:560px;width:100%;margin:auto 0;display:flex;flex-direction:column;gap:16px;align-self:center}
+.eb{font-size:14px;font-weight:700;color:var(--tink)}.dark .eb,.deep .eb,.acc .eb{color:var(--sky)}
+h1{font-size:clamp(38px,11vw,56px);line-height:1.02;font-weight:800;letter-spacing:-.5px;text-wrap:balance}
+h2{font-size:clamp(28px,8vw,38px);line-height:1.08;font-weight:800;text-wrap:balance}
+h3{font-size:19px;line-height:1.2;font-weight:700}
+.lead{font-size:18px;color:var(--mut)}.dark .lead,.deep .lead{color:var(--onm)}.acc .lead{color:#dbe8f5}
+.sm{font-size:14px;color:var(--mut)}.dark .sm,.deep .sm{color:var(--onm)}.acc .sm{color:#dbe8f5}
+.list{display:flex;flex-direction:column;gap:10px}
+.c{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.c.w{background:var(--tsoft);border-color:var(--tsoft)}
+.c .k{font-size:13px;font-weight:800;color:var(--pri)}
+.c p{font-size:15px;color:var(--mut)}
+.dark .c{background:#234f7a;border-color:#2b5a88}.dark .c p{color:var(--onm)}.dark .c .k{color:var(--sky)}
+.acc .c,.deep .c{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18)}.acc .c p,.deep .c p{color:#dbe8f5}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{font-size:clamp(34px,10vw,44px);font-weight:800;line-height:1;color:var(--pri);font-variant-numeric:tabular-nums}
+.chip{align-self:flex-start;font-size:12px;font-weight:800;padding:3px 10px;border-radius:200px;background:var(--tsoft);color:var(--tink)}
+.c.w .chip{background:var(--paper)}
+.shot{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 30px rgba(13,35,54,.18);background:var(--paper);cursor:zoom-in;position:relative;padding:0;display:block;width:100%}
+.shot img{display:block;width:100%;height:auto}
+.shot::after{content:"הגדלה";position:absolute;bottom:10px;left:10px;font:700 12px 'Assistant',sans-serif;background:rgba(13,35,54,.8);color:#fff;padding:4px 10px;border-radius:200px}
+.pts{display:flex;flex-direction:column;gap:10px;padding:0;margin:0;list-style:none;counter-reset:p}
+.pts li{display:flex;gap:10px;align-items:flex-start;font-size:16px;counter-increment:p}
+.pts li::before{content:counter(p);flex:none;width:26px;height:26px;border-radius:50%;background:var(--pri);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.row{display:flex;gap:10px;align-items:center}
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sw div{height:74px;border-radius:14px;padding:8px;display:flex;align-items:flex-end;font-size:12px;font-weight:700}
+.ph{border-top:5px solid var(--pri);padding-top:10px}.ph.p0{border-color:var(--taupe)}.ph.p2{border-color:var(--logo)}.ph.p3{border-color:var(--navy)}
+.tier.hi{border:2px solid var(--pri)}
+.logo{height:46px;width:auto;align-self:flex-start}
+.sky{display:block;width:calc(100% + 44px);height:34vh;margin:calc(-56px - env(safe-area-inset-top)) -22px 8px;pointer-events:none}
+.cover .inner{margin:0;flex:1;justify-content:flex-end}.cover{padding-top:calc(env(safe-area-inset-top) + 56px)}
+/* chrome */
+.top{position:fixed;top:0;inset-inline:0;padding:calc(env(safe-area-inset-top) + 12px) 22px 0;z-index:5;pointer-events:none;display:flex;flex-direction:column;gap:8px}
+.bar{height:4px;border-radius:2px;background:rgba(127,140,155,.3);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--sky);border-radius:2px;transition:width .4s cubic-bezier(.2,.8,.2,1);margin-inline-start:0}
+.cnt{font:700 13px 'Assistant',sans-serif;color:#8796a6;display:flex;justify-content:space-between}
+.nav{position:fixed;bottom:0;inset-inline:0;padding:0 16px calc(env(safe-area-inset-bottom) + 14px);display:flex;justify-content:space-between;z-index:5;pointer-events:none}
+.nav button{pointer-events:auto;height:48px;min-width:48px;padding:0 18px;border-radius:200px;border:0;font:800 15px 'Assistant',sans-serif;background:var(--pri);color:#fff;box-shadow:0 8px 20px rgba(13,35,54,.25);cursor:pointer}
+.nav button.ghost{background:rgba(255,255,255,.92);color:var(--navy)}
+.nav button:disabled{opacity:0;pointer-events:none}
+.nav button:focus-visible,.shot:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.hint{font:700 13px 'Assistant',sans-serif;color:var(--onm);align-self:center;pointer-events:none}
+/* zoom */
+.zoom{position:fixed;inset:0;background:rgba(6,17,27,.95);z-index:10;display:none;overflow:auto;touch-action:pan-x pan-y pinch-zoom}
+.zoom.on{display:block}.zoom img{display:block;width:200%;max-width:none;height:auto}
+.zoom button{position:fixed;top:calc(env(safe-area-inset-top) + 12px);left:16px;height:44px;padding:0 16px;border-radius:200px;border:0;background:#fff;color:var(--navy);font:800 15px 'Assistant',sans-serif;z-index:11}
+.zoom p{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 16px);inset-inline:0;text-align:center;color:#b9cbdd;font-size:14px}
+/* motion */
+.s .rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.s.on .rv{opacity:1;transform:none}
+.s.on .rv:nth-child(2){transition-delay:.08s}.s.on .rv:nth-child(3){transition-delay:.16s}.s.on .rv:nth-child(4){transition-delay:.24s}.s.on .rv:nth-child(5){transition-delay:.32s}.s.on .rv:nth-child(n+6){transition-delay:.4s}
+@media(prefers-reduced-motion:reduce){.s .rv{opacity:1;transform:none;transition:none}.bar i{transition:none}.deck{scroll-behavior:auto}}
+@media(min-width:900px){.s{padding-inline:8vw}.inner{max-width:760px}}
+/* PDF / print: one phone page per slide */
+@media print{@page{size:430px 932px;margin:0}.sky{height:300px;margin:-44px -22px 8px}.cover .inner{margin:0}html,body{height:auto;overflow:visible;background:none}.deck{display:block;height:auto;overflow:visible}.s{height:932px;overflow:hidden;break-after:page;padding:44px 22px 30px}.top,.nav,.zoom,.shot::after{display:none}.s .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="top" aria-hidden="true"><div class="bar"><i id="bar"></i></div><div class="cnt"><span id="cnt" dir="ltr">1 / 22</span><span>MyAshtrom</span></div></div>
+<main class="deck" id="deck" tabindex="0" aria-label="מצגת"></main>
+<div class="nav"><button id="prev" class="ghost" aria-label="השקף הקודם">→</button><button id="next" aria-label="השקף הבא">הבא ←</button></div>
+<div class="zoom" id="zoom" role="dialog" aria-label="תצוגה מוגדלת"><button id="zclose">סגירה ✕</button><img id="zimg" alt=""><p>גוללים לצדדים · צביטה להגדלה</p></div>
+<script>
+{
+const C=(k,h,p,w)=>`<div class="c${w?' w':''} rv">${k?`<span class="k">${k}</span>`:''}<h3>${h}</h3>${p?`<p>${p}</p>`:''}</div>`;
+const shot=(f,alt)=>`<button class="shot rv" data-z="img/${f}.jpg" aria-label="הגדלת ${alt}"><img src="img/${f}.jpg" alt="${alt}" loading="lazy"></button>`;
+const pts=a=>`<ol class="pts rv">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+const head=(eb,t,lead)=>`<span class="eb rv">${eb}</span><h2 class="rv">${t}</h2>${lead?`<p class="lead rv">${lead}</p>`:''}`;
+const skyline=`<svg class="sky" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="300" cy="60" r="28" fill="#234f7a"/><rect x="20" y="90" width="70" height="130" rx="8" fill="#1988e2"/><rect x="100" y="55" width="62" height="165" rx="8" fill="#2768a3"/><rect x="172" y="110" width="80" height="110" rx="8" fill="#0d2336"/><polygon points="250,220 315,95 380,220" fill="#c5bab1"/><g fill="#fdfcfa" opacity=".45"><rect x="34" y="104" width="14" height="10" rx="2"/><rect x="62" y="104" width="14" height="10" rx="2"/><rect x="34" y="126" width="14" height="10" rx="2"/><rect x="62" y="126" width="14" height="10" rx="2"/><rect x="114" y="70" width="12" height="10" rx="2"/><rect x="136" y="70" width="12" height="10" rx="2"/><rect x="188" y="126" width="16" height="10" rx="2"/><rect x="220" y="126" width="16" height="10" rx="2"/></g></svg>`;
+const screen=(eb,t,lead,f,p)=>({body:`${head(eb,t,lead)}${shot(f,'Mockup: '+eb)}${pts(p)}`});
+const S=[
+ {cls:'dark cover',body:`${skyline}<img class="logo rv" src="img/logo-white.svg" alt="אשטרום מגורים להשכרה"><span class="eb rv">הצעת עיצוב · פורטל הדיירים MyAshtrom</span><h1 class="rv">לגור בשכירות,<br>להרגיש בבית.</h1><p class="lead rv">חוויית דיירים חדשה — קהילה חיה, מתחמים בקליק ושירותים שמייצרים ערך, בבית דיגיטלי אחד.</p><p class="sm rv">נובמבר 2026 · החליקו שמאלה להמשך</p>`},
+ {cls:'paper',body:`${head('01 · המצב היום','הפורטל קיים — אבל הדייר לא מרגיש שהוא שלו')}<div class="list">${C('אין "אני"','הדייר לא רואה את עצמו','אין תמונת מצב אישית: ההזמנות שלי, מה חשוב השבוע.')}${C('תוכן ריק','עמודים בלי חיים','אירועים, עדכונים וגלריה נטענו ריקים.')}${C('חוויה מפוצלת','כל רכיב בממשק אחר','הזמנות, קבוצות וקריאות — כל אחד עם מראה וכניסה משלו.')}${C('מובייל','אתר מכווץ, לא אפליקציה','אין התראות, אין ניווט תחתון, אין קיצורים.')}</div><p class="sm rv">מבוסס על סריקת כל עמודי MyAshtrom כמשתמש מחובר, 24.11.2026.</p>`},
+ {body:`${head('02 · מה למדנו מהמובילים','מה עושים המובילים — ומה אנחנו לוקחים')}<div class="list">${C('Livly','פיד בניין, סקרים והודעות מוצמדות','אפליקציה ממותגת ופיד קהילה')}${C('Zego','הרשמה לאירוע בלחיצה, דירוג שירות','צ׳קליסט כניסה ו-RSVP')}${C('Yardi MyCafe','אזור חוזה, מסמכים ובקשת חידוש','ניהול חוזה ושירותים')}${C('Flamingo','מנוי ותגמולים על מעורבות','תגמולים ועוזר AI')}${C('Livly Marketplace','מרקטפלייס שירותים לבית','שירותים בתשלום בתוך האפליקציה')}</div>`},
+ {cls:'acc',body:`<span class="eb rv">03 · החזון</span><h1 class="rv">בית דיגיטלי אחד לכל הקהילה.</h1><div class="g2">${C('','סטטוס לפני הכל','כל מסך עונה על "מה קורה אצלי".')}${C('','שתי לחיצות','הפעולות הנפוצות מדף הבית.')}${C('','כניסה אחת','כל השירותים מאותו מקום.')}${C('','בית, לא מערכת','שפה אישית, רקע חם.')}</div>`},
+ {cls:'paper',body:`${head('04 · מטרות ומדדים','איך נדע שהצלחנו — יעדים ל-6 חודשים')}<div class="g2"><div class="c rv"><span class="stat">70%</span><h3>דיירים פעילים בחודש</h3></div><div class="c rv"><span class="stat">×2</span><h3>הרשמה לאירועים</h3></div><div class="c rv"><span class="stat">4.5</span><h3>שביעות רצון מתוך 5</h3></div><div class="c rv"><span class="stat" style="font-size:30px">[₪__]</span><h3>הכנסה נוספת ליחידה בחודש</h3></div></div><p class="sm rv">יעדים מוצעים — לכיול מול נתוני השימוש בשלב ה-Discovery.</p>`},
+ {body:`${head('05 · מבנה הפורטל','שישה יעדים ברורים, ואזור אישי אחד')}<div class="g2">${C('דף הבית','הדשבורד שלי','')}${C('מתחמים','ג׳ימבורי · כושר · מועדון','')}${C('אירועים','לוח פעילויות','')}${C('קהילה','פיד, קבוצות, יד 2','',1)}${C('הטבות ושירותים','שירותים לבית ומנוי Plus','',1)}${C('שירות','קיצור דרך ל-Visitt','',1)}</div><p class="sm rv">במובייל: 4 טאבים וכפתור "+" מרכזי.</p>`},
+ screen('06 · כניסה','בלי סיסמאות','קוד חד-פעמי לטלפון או למייל, ונשארים מחוברים 30 יום.','S01Login',['OTP במקום סיסמה שנשכחת','עברית, English, عربي, Русский','כרטיסי "טעימה" מראים מה מחכה בפנים']),
+ screen('07 · דף הבית','הכל עליי, במבט אחד','ברכה אישית, ואז שש פעולות מהירות.','S02Home',['האירוע הבא עם הרשמה בלחיצה','ההזמנות שלי ועדכונים מהבניין','קיצור דרך לקריאת שירות ב-Visitt']),
+ screen('08 · שירות ותחזוקה','ממשיכים עם Visitt','פתיחת הקריאות נשארת במערכת הקיימת. בפורטל — כניסה מהירה, ובהמשך גם סטטוס.','S04ServiceTrack',['שלב 1: כפתור שפותח את Visitt','שלב 3: סטטוס בפורטל, אם ה-API יאפשר','בלי לשנות את עבודת צוות האחזקה']),
+ screen('09 · הזמנת מתחמים','פנוי? רואים מיד','זמינות חיה, יומן ומשבצות, ואישור מיידי.','S05Booking',['משבצות תפוסות מסומנות מראש','"התראה כשמתפנה"','מועדון דיירים באישור מנהלת']),
+ screen('10 · אירועים','נתראה על הגג','לוח אירועים עם מד תפוסה ורשימת המתנה.','S06Events',['"אני מגיע/ה" + מספר משתתפים','שכנים מהקומה שלך שמגיעים','הוספה ליומן ושיתוף']),
+ screen('11 · קהילה','להכיר את השכנים','פיד בניין, סקרים, קבוצות ויד שנייה.','S07Community',['סקר מונפש מהמנהלת','מסירה ויד 2 עם תמונות','המלצות לקבוצות']),
+ {cls:'paper',body:`${head('12 · ועוד מסכים','עדכונים, הטבות, גלריה ואזור אישי')}<div class="g2">${[['S08Updates','עדכונים'],['S09Perks','הטבות ועסקים'],['S10Gallery','גלריה'],['S11Account','אזור אישי']].map(([f,t])=>`<div class="rv" style="display:flex;flex-direction:column;gap:6px">${shot(f,t).replace(' rv','')}<h3>${t}</h3></div>`).join('')}</div>`},
+ {cls:'dark',body:`${head('13 · מובייל','אפליקציה בכיס — בלי חנות אפליקציות')}${shot('S13Mobile','Mockup: מסכי מובייל')}<p class="lead rv" style="font-size:16px">PWA: התקנה למסך הבית, התראות Push, ניווט תחתון עם כפתור "+".</p>`},
+ {cls:'paper',body:`${head('14 · שפת העיצוב','אותו מותג — בגרסה חיה ומונפשת')}<div class="sw rv"><div style="background:#1a456d;color:#fdfcfa">נייבי</div><div style="background:#2768a3;color:#fdfcfa">כחול ראשי</div><div style="background:#1988e2;color:#0d2336">כחול הלוגו</div><div style="background:#c5bab1">הגג</div><div style="background:#f7f4f1;border:1px solid #e3ddd6">חול</div><div style="background:#01befe;color:#0d2336">טורקיז</div></div><div class="list">${C('טיפוגרפיה','Assistant 400–800','הגופן של הפורטל היום.')}${C('צורות','כרטיסי 16px · כפתורי Pill','כמו באתר השיווק.')}${C('תנועה','17 אנימציות עם תפקיד','מכבדות "הפחתת תנועה".')}</div>`},
+ {cls:'acc',body:`<span class="eb rv">15 · מנועי הכנסה</span><h1 class="rv">כל דייר פעיל הוא לקוח לשירותים נוספים.</h1><p class="lead rv">הפורטל הוא נקודת המגע היומיומית עם הדייר — הערוץ הטבעי להציע שירותים שהוא ממילא קונה.</p><div class="list">${C('','תועלת לפני מכירה','שירות שחוסך זמן וכסף')}${C('','בחירה חופשית','אף פעם לא חובה, מחיר גלוי')}${C('','אמון','ספקים מאומתים ודירוג')}</div>`},
+ {cls:'paper',body:`${head('16 · הרעיונות','שמונה דרכים להגדיל הכנסה ליחידת דיור')}<div class="g2">${[['עמלה','שירותים לבית','ניקיון, כביסה, הנדימן, הרכבות'],['מנוי','Ashtrom Plus','ניקיון חודשי, עדיפות, הנחה'],['חודשי','נכסים בבניין','מחסנים, חניה, טעינת רכב'],['לאירוע','אירועים פרטיים','מועדון + חבילות כיבוד']].map(([a,b,c])=>`<div class="c rv"><span class="chip">${a}</span><h3>${b}</h3><p>${c}</p></div>`).join('')}${[['הפניה','שותפויות מדידות','חשמל, ביטוח, אינטרנט'],['חיסכון','שימור ותפוסה','מעבר דירה, חבר מביא חבר'],['ליסינג','דירה מוכנה','ריהוט ומכשירים'],['קידום','עסקים מקומיים','מיקום מקודם בהטבות']].map(([a,b,c])=>`<div class="c w rv"><span class="chip">${a}</span><h3>${b}</h3><p>${c}</p></div>`).join('')}</div>`},
+ {body:`${head('17 · מודל מנוי','Ashtrom Plus — הכנסה קבועה מכל דירה')}<div class="list"><div class="c rv tier"><span class="k">בסיס</span><h3>כלול בשכירות · ₪0</h3><p>פורטל, מתחמים, אירועים, קהילה, הטבות</p></div><div class="c rv tier hi"><span class="k">Plus</span><h3>הבית מסודר · [₪__] לחודש</h3><p>ניקיון חודשי, עדיפות 48 שעות בהזמנות, הנחה קבועה על שירותים</p></div><div class="c rv tier"><span class="k">Family</span><h3>לכל המשפחה · [₪__] לחודש</h3><p>כל מה שב-Plus + ג׳ימבורי, סדנאות ילדים ומחסן קטן</p></div></div><p class="sm rv">מחירים — לקביעה אחרי בדיקת עלויות ספקים ומחקר תמחור.</p>`},
+ screen('18 · במוצר','שירותים לבית, בתוך הפורטל','באנר Plus, סינון לפי קטגוריה וכרטיס שירות אחיד. המחירים במסך לדוגמה.','S14Services',['הזמנה בשני צעדים, תשלום בחשבון השכירות','מחסנים וטעינת רכב — שריון ישיר','מעבר דירה פנימי וחבר מביא חבר']),
+ {cls:'paper',body:`${head('19 · סדר עדיפויות','מתחילים ממה שכבר קיים בבניין')}<div class="list">${C('שלב 1 · מאמץ נמוך','נכסים בבניין · אירועים פרטיים','תשתית ההזמנה כבר בתוכנית')}${C('שלב 1 · מאמץ נמוך','שותפויות מדידות · חבר מביא חבר','קיים היום — רק להפוך למדיד')}${C('שלב 2 · מאמץ בינוני','שירותים לבית · Ashtrom Plus','דורש ספקים, SLA ותשלום',1)}${C('שלב 3 · מאמץ גבוה','דירה מוכנה · עסקים מקומיים','אחרי שיש בסיס משתמשים פעיל',1)}</div><p class="sm rv">לבדוק לפני השקה: חוזה ומיסוי, דירות "דירה להשכיר" (שירות הוא רשות), אחריות ספקים.</p>`},
+ {body:`${head('20 · תוכנית עבודה','ארבעה שלבים, עד פורטל שמכניס')}<div class="list"><div class="c rv ph p0"><span class="k">שלב 0 · שבועיים</span><h3>Discovery</h3><p>ראיונות דיירים ומנהלות, אנליטיקס, בחירת מנועי הכנסה לפיילוט</p></div><div class="c rv ph"><span class="k">שלב 1 · 8–10 שבועות</span><h3>MVP</h3><p>כניסה, דף הבית, מתחמים, אירועים, עדכונים, אזור אישי, PWA, קיצור ל-Visitt, נכסים בבניין</p></div><div class="c rv ph p2"><span class="k">שלב 2 · 6 שבועות</span><h3>קהילה ושירותים</h3><p>פיד, קבוצות, גלריה, הטבות מדידות, שירותים לבית, ממשק מנהלת</p></div><div class="c rv ph p3"><span class="k">שלב 3 · המשך</span><h3>צמיחה</h3><p>Ashtrom Plus, דירה מוכנה, המלצות אישיות, סטטוס מ-Visitt</p></div></div>`},
+ {cls:'deep',body:`<img class="logo rv" src="img/logo-white.svg" alt="אשטרום מגורים להשכרה"><span class="eb rv">השלבים הבאים</span><h1 class="rv">בואו נבנה את זה יחד.</h1><div class="list">${C('1','משוב על הכיוון','מה עובד, מה חסר')}${C('2','גישה לנתונים','אנליטיקס הפורטל והטבות')}${C('3','ראיונות דיירים','2–3 פרויקטים, שבועיים')}${C('4','פיילוט הכנסות','2 מנועים בפרויקט אחד')}</div>`}
+];
+const deck=document.getElementById('deck');
+deck.innerHTML=S.map((s,i)=>`<section class="s ${s.cls||''}" id="s${i+1}" aria-label="שקף ${i+1} מתוך ${S.length}"><div class="inner">${s.body}</div></section>`).join('');
+const slides=[...deck.children],bar=document.getElementById('bar'),cnt=document.getElementById('cnt'),prev=document.getElementById('prev'),next=document.getElementById('next');
+let cur=0;
+const set=i=>{cur=i;bar.style.width=((i+1)/slides.length*100)+'%';cnt.textContent=(i+1)+' / '+slides.length;prev.disabled=i===0;next.disabled=i===slides.length-1;next.textContent=i===0?'התחלה ←':'הבא ←';slides.forEach((s,k)=>{if(k===i)s.classList.add('on')})};
+const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',inline:'start',block:'nearest'})};
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.6)set(slides.indexOf(e.target))},{root:deck,threshold:[.6]});
+slides.forEach(s=>io.observe(s));
+next.addEventListener('click',()=>go(cur+1));prev.addEventListener('click',()=>go(cur-1));
+document.addEventListener('keydown',e=>{if(zoom.classList.contains('on')){if(e.key==='Escape')closeZ();return}if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(cur+1)}if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();go(cur-1)}if(e.key==='Home')go(0);if(e.key==='End')go(slides.length-1)});
+const zoom=document.getElementById('zoom'),zimg=document.getElementById('zimg');
+const closeZ=()=>{zoom.classList.remove('on');zimg.removeAttribute('src')};
+deck.addEventListener('click',e=>{const b=e.target.closest('.shot');if(!b)return;zimg.src=b.dataset.z;zimg.alt=b.getAttribute('aria-label');zoom.classList.add('on');zoom.scrollLeft=0;document.getElementById('zclose').focus()});
+document.getElementById('zclose').addEventListener('click',closeZ);
+const h=location.hash.match(/^#s(\d+)$/);set(0);if(h)requestAnimationFrame(()=>go(+h[1]-1));
+}
+</script>
+</body>
+</html>
